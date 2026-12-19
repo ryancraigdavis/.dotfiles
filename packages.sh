@@ -135,8 +135,9 @@ run_steps() { for step in "$@"; do run_step "$step"; done; }
 next_steps() {
   cat <<'EOF'
 
-==> done. Open a new terminal, then sign in:
-  gh auth login          # GitHub (also sets up git credentials)
+==> done. Open a new terminal, then:
+  ~/.netrc               # add by hand: git credentials
+  gh auth login          # GitHub CLI
   claude                 # Claude Code
   doppler login          # secrets
   nvim +"Copilot auth"   # GitHub Copilot
