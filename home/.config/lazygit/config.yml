@@ -1,0 +1,5 @@
+os:
+  edit: 'nvr --servername $NVIM --remote-wait-silent {{filename}}'
+  editAtLine: 'nvr --servername $NVIM --remote-wait-silent +{{line}} {{filename}}'
+  editAtLineAndWait: 'nvr --servername $NVIM --remote-wait-silent +{{line}} {{filename}}'
+  editInTerminal: false

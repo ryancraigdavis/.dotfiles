@@ -9,10 +9,6 @@ export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || pr
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
 export TERM=alacritty
 
-if [ -d "$HOME/.dotfiles" ]; then
-  dotfiles config --local status.showUntrackedFiles no 2>/dev/null
-fi
-
 # Setting PATH for Python 3.11
 # The original version is saved in .bash_profile.pysave
 PATH="/Library/Frameworks/Python.framework/Versions/3.11/bin:${PATH}"
@@ -26,6 +22,8 @@ export PATH
 # export PATH="/usr/local/opt/llvm/bin:$PATH"
 . "$HOME/.cargo/env"
 export PATH="/usr/local/opt/openal-soft/bin:$PATH"
+export PATH="/home/ryan/.cargo/bin:$PATH"
+export PATH="$PATH:$HOME/packages/recyclarr/"
 export PATH="$HOME/.config/lua-language-server/bin:$PATH"
 export PATH=/usr/local/bin:$PATH
 export COMMON_CI_LOCAL="$HOME/ilab/Deloitte-US-Innovation-Technology/devops-common-ci"

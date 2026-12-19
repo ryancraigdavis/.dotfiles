@@ -29,7 +29,9 @@ return {
   {
     "ryancraigdavis/AutoCommitMessage.nvim",
     dependencies = { "CopilotC-Nvim/CopilotChat.nvim" },
-    ft = "gitcommit",
+    -- VeryLazy (not `ft`) so the gitcommit autocmd is registered ahead of time
+    -- and `:checkhealth auto-commit-message` works without opening a commit.
+    event = "VeryLazy",
     opts = {},
   },
 }

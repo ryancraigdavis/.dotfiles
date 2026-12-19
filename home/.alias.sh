@@ -70,7 +70,7 @@ alias show_git_project_name='git config --get remote.origin.url | sd ".*/scm/(.*
 alias show_git_repo_name='git config --get remote.origin.url | sd ".*/scm/.*/(.*)\.git" "\$1"'
 alias show_git_tag_name="git tag --points-at HEAD | head -1"
 
-alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
+alias dotfiles='git -C "${DOTFILES_DIR:-$HOME/projects/dotfiles}"'
 
 alias restore_shell_echo='stty echo'
 alias build_all_docker_images_here='for docker_file in $(fd Dockerfile); do docker_dir=$(dirname $(pwd)/$docker_file); env DOCKER_BUILDKIT=1 docker build --secret id=username,src=$HOME/.ssh/secrets/username.log --secret id=password,src=$HOME/.ssh/secrets/password.log $docker_dir -t test-build$(echo -; sd '\''/'\'' '\''_'\'' $docker_dir) --no-cache --build-arg FULL_VERSION=${FULL_VERSION:-$(show_git_tag_name)}; done'

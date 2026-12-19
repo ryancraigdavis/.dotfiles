@@ -1,6 +1,7 @@
 [user]
-	name = ryandavis@deloitte.com
-	email = ryandavis@deloitte.com
+  name = Ryan Davis
+  username = ryancraigdavis
+  email = ryancraigdavis@gmail.com
 [push]
   autoSetupRemote = true
 [pull]
@@ -8,7 +9,7 @@
 [core]
 	editor = nvim
   pager = delta
-	excludesfile = $HOME/.gitignore_global
+	excludesfile = ~/.gitignore_global
 	ignorecase = false
 [interactive]
   diffFilter = delta --color-only
@@ -28,5 +29,8 @@ cmd = "nvim -d \"$LOCAL\" \"$REMOTE\""
   prompt = false
 [mergetool "bc"]
 	trustExitCode = true
-[credential]
-	helper = store
+[init]
+	defaultBranch = main
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential

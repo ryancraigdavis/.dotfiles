@@ -69,7 +69,7 @@ return {
         Wording = "Please improve the grammar and wording of the following text.",
         Concise = "Please rewrite the following text to make it more concise.",
       },
-      model = "claude-opus-4.5",
+      model = "claude-sonnet-5.5",
       auto_follow_cursor = false, -- Don't follow the cursor after getting response
       show_help = false, -- Show help in virtual text, set to true if that's 1st time using Copilot Chat
       mappings = {
@@ -122,10 +122,9 @@ return {
     },
     config = function(_, opts)
       local chat = require("CopilotChat")
-      local select = require("CopilotChat.select")
-      -- Use unnamed register for the selection
-      opts.selection = select.unnamed
-      opts.chat_autocomplete=true
+      -- Use the unnamed register as the selection source
+      opts.selection = "unnamed"
+      opts.chat_autocomplete = true
 
       local hostname = io.popen("hostname"):read("*a"):gsub("%s+", "")
       local user = hostname or vim.env.USER or "User"
@@ -134,13 +133,11 @@ return {
       -- Override the git prompts message
       opts.prompts.Commit = {
         prompt = 'Write commit message with commitizen convention. Write clear, informative commit messages that explain the "what" and "why" behind changes, not just the "how".',
-        selection = select.gitdiff,
+        resources = { "gitdiff:unstaged" },
       }
       opts.prompts.CommitStaged = {
         prompt = 'Write commit message for the change with commitizen convention. Write clear, informative commit messages that explain the "what" and "why" behind changes, not just the "how".',
-        selection = function(source)
-          return select.gitdiff(source, true)
-        end,
+        resources = { "gitdiff:staged" },
       }
 
       chat.setup(opts)
@@ -148,13 +145,13 @@ return {
       -- require("CopilotChat.integrations.cmp").setup()
 
       vim.api.nvim_create_user_command("CopilotChatVisual", function(args)
-        chat.ask(args.args, { selection = select.visual })
+        chat.ask(args.args, { selection = "visual" })
       end, { nargs = "*", range = true })
 
       -- Inline chat with Copilot
       vim.api.nvim_create_user_command("CopilotChatInline", function(args)
         chat.ask(args.args, {
-          selection = select.visual,
+          selection = "visual",
           window = {
             layout = "float",
             relative = "cursor",
@@ -167,7 +164,7 @@ return {
 
       -- Restore CopilotChatBuffer
       vim.api.nvim_create_user_command("CopilotChatBuffer", function(args)
-        chat.ask(args.args, { selection = select.buffer })
+        chat.ask(args.args, { resources = { "buffer" } })
       end, { nargs = "*", range = true })
 
       -- Custom buffer for CopilotChat
@@ -190,27 +187,28 @@ return {
     end,
     event = "VeryLazy",
     keys = {
-      -- Show help actions
+      -- Pick a predefined prompt action (v4: replaces the removed
+      -- CopilotChat.actions + integrations.fzflua pickers with select_prompt,
+      -- which uses vim.ui.select -- back it with fzf-lua for the same UX).
       {
         "<leader>cah",
         function()
-          local actions = require("CopilotChat.actions")
-          require("CopilotChat.integrations.fzflua").pick(actions.help_actions())
-        end,
-        desc = "CopilotChat - Help actions",
-      },
-      -- Show prompts actions
-      {
-        "<leader>cap",
-        function()
-          local actions = require("CopilotChat.actions")
-          require("CopilotChat.integrations.fzflua").pick(actions.prompt_actions())
+          require("CopilotChat").select_prompt()
         end,
         desc = "CopilotChat - Prompt actions",
       },
       {
         "<leader>cap",
-        ":lua require('CopilotChat.integrations.fzflua').pick(require('CopilotChat.actions').prompt_actions({selection = require('CopilotChat.select').visual}))<CR>",
+        function()
+          require("CopilotChat").select_prompt()
+        end,
+        desc = "CopilotChat - Prompt actions",
+      },
+      {
+        "<leader>cap",
+        function()
+          require("CopilotChat").select_prompt({ selection = "visual" })
+        end,
         mode = "x",
         desc = "CopilotChat - Prompt actions",
       },
